@@ -1,0 +1,347 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --mood-0: #161b22;
+  --mood-1: #da3633;
+  --mood-2: #e3872d;
+  --mood-3: #d29922;
+  --mood-4: #3fb950;
+  --mood-5: #2ea043;
+  --radius: 10px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+/* --- Header --- */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.date {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* --- Mood Picker --- */
+.mood-picker {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.mood-btn {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 90px;
+}
+
+.mood-btn:hover {
+  border-color: var(--text-muted);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mood-btn.active {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mood-btn[data-level="1"].active { border-color: var(--mood-1); background: rgba(218, 54, 51, 0.15); }
+.mood-btn[data-level="2"].active { border-color: var(--mood-2); background: rgba(227, 135, 45, 0.15); }
+.mood-btn[data-level="3"].active { border-color: var(--mood-3); background: rgba(210, 153, 34, 0.15); }
+.mood-btn[data-level="4"].active { border-color: var(--mood-4); background: rgba(63, 185, 80, 0.15); }
+.mood-btn[data-level="5"].active { border-color: var(--mood-5); background: rgba(46, 160, 67, 0.15); }
+
+.emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* --- Confirmation --- */
+.confirmation {
+  text-align: center;
+  color: var(--mood-4);
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.confirmation .check {
+  font-size: 1.1rem;
+}
+
+.confirmation.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Divider --- */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 40px 0;
+}
+
+/* --- Heatmap --- */
+.heatmap-section {
+  margin-bottom: 40px;
+}
+
+.heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.heatmap-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.heatmap-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.nav-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: border-color 0.2s;
+}
+
+.nav-btn:hover {
+  border-color: var(--text-muted);
+}
+
+.heatmap-months {
+  display: flex;
+  margin-left: 40px;
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.heatmap-months span {
+  flex: 1;
+}
+
+.heatmap-grid-wrapper {
+  display: flex;
+  gap: 6px;
+}
+
+.heatmap-days {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 0;
+  width: 34px;
+  flex-shrink: 0;
+}
+
+.heatmap-days span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  height: 13px;
+  line-height: 13px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  grid-auto-flow: column;
+  grid-auto-columns: 13px;
+  gap: 3px;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.heatmap-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--mood-0);
+  position: relative;
+  cursor: default;
+}
+
+.heatmap-cell[data-level="1"] { background: var(--mood-1); }
+.heatmap-cell[data-level="2"] { background: var(--mood-2); }
+.heatmap-cell[data-level="3"] { background: var(--mood-3); }
+.heatmap-cell[data-level="4"] { background: var(--mood-4); }
+.heatmap-cell[data-level="5"] { background: var(--mood-5); }
+
+.heatmap-cell .tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: var(--text);
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.heatmap-cell:hover .tooltip {
+  display: block;
+}
+
+/* --- Legend --- */
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.legend-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin: 0 4px;
+}
+
+.legend-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--mood-0);
+}
+
+.legend-cell[data-level="1"] { background: var(--mood-1); }
+.legend-cell[data-level="2"] { background: var(--mood-2); }
+.legend-cell[data-level="3"] { background: var(--mood-3); }
+.legend-cell[data-level="4"] { background: var(--mood-4); }
+.legend-cell[data-level="5"] { background: var(--mood-5); }
+
+/* --- Stats --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .container {
+    padding: 40px 16px;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .mood-picker {
+    gap: 8px;
+  }
+
+  .mood-btn {
+    padding: 12px 10px;
+    min-width: 60px;
+  }
+
+  .emoji {
+    font-size: 1.5rem;
+  }
+
+  .label {
+    font-size: 0.6rem;
+  }
+
+  .heatmap-days {
+    display: none;
+  }
+
+  .heatmap-months {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>How are you feeling today?</h1>
+      <p class="date" id="today-date"></p>
+    </header>
+
+    <!-- Mood Picker -->
+    <div class="mood-picker" id="mood-picker">
+      <button class="mood-btn" data-level="5" aria-label="Very Happy">
+        <span class="emoji">😁</span>
+        <span class="label">Very Happy</span>
+      </button>
+      <button class="mood-btn" data-level="4" aria-label="Happy">
+        <span class="emoji">😊</span>
+        <span class="label">Happy</span>
+      </button>
+      <button class="mood-btn" data-level="3" aria-label="Neutral">
+        <span class="emoji">😐</span>
+        <span class="label">Neutral</span>
+      </button>
+      <button class="mood-btn" data-level="2" aria-label="Sad">
+        <span class="emoji">😔</span>
+        <span class="label">Sad</span>
+      </button>
+      <button class="mood-btn" data-level="1" aria-label="Very Sad">
+        <span class="emoji">😢</span>
+        <span class="label">Very Sad</span>
+      </button>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="confirmation hidden" id="confirmation">
+      <span class="check">&#10003;</span>
+      <span>Logged!</span>
+    </div>
+
+    <!-- Divider -->
+    <hr class="divider">
+
+    <!-- Heatmap Section -->
+    <section class="heatmap-section">
+      <div class="heatmap-header">
+        <h2>Your Year</h2>
+        <div class="heatmap-nav">
+          <button id="prev-year" class="nav-btn">&larr;</button>
+          <span id="heatmap-year"></span>
+          <button id="next-year" class="nav-btn">&rarr;</button>
+        </div>
+      </div>
+      <div class="heatmap-months" id="heatmap-months"></div>
+      <div class="heatmap-grid-wrapper">
+        <div class="heatmap-days">
+          <span>Mon</span>
+          <span>Wed</span>
+          <span>Fri</span>
+        </div>
+        <div class="heatmap-grid" id="heatmap-grid"></div>
+      </div>
+      <div class="heatmap-legend">
+        <span class="legend-label">Less</span>
+        <span class="legend-cell" data-level="0"></span>
+        <span class="legend-cell" data-level="1"></span>
+        <span class="legend-cell" data-level="2"></span>
+        <span class="legend-cell" data-level="3"></span>
+        <span class="legend-cell" data-level="4"></span>
+        <span class="legend-cell" data-level="5"></span>
+        <span class="legend-label">More</span>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats" id="stats"></section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
